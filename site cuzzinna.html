@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cuzzinna | Cozinhas Industriais - Lançamento em Breve</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple-dark:#3c0070;
+  --purple-main:#5e00a0;
+  --purple-light:#8c4cff;
+  --accent:#25D366;
+  --light:#f4f7fb;
+  --white:#fff;
+  --radius:18px;
+  --transition:.4s ease;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+body{background:var(--light);color:#102235;line-height:1.7; overflow-x: hidden;}
+.container{max-width:1280px;margin:auto;padding:0 32px}
+
+/* HEADER */
+header{
+  position:fixed;top:0;width:100%;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.header-inner{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-size:26px;font-weight:700}
+.logo span{color:var(--purple-main)}
+.status-badge {
+    background: var(--purple-main);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* BUTTON */
+.btn{
+  background:var(--purple-main);
+  color:white;padding:14px 36px;border-radius:40px;
+  text-decoration:none;font-weight:600;display:inline-block;
+  transition:var(--transition);
+  border: none;
+  cursor: pointer;
+}
+.btn:hover{transform:translateY(-4px);filter:brightness(1.1); box-shadow: 0 10px 20px rgba(94,0,160,0.2);}
+
+/* HERO + SLIDER */
+.hero{
+  margin-top:80px;
+  height:85vh;
+  position:relative;
+  overflow:hidden;
+}
+.slider{
+  height:100%;
+  display:flex;
+  animation:slide 18s infinite;
+}
+.slide{
+  min-width:100%;
+  height:100%;
+  background-size:cover;
+  background-position:center;
+}
+@keyframes slide{
+  0%{transform:translateX(0)}
+  33%{transform:translateX(-100%)}
+  66%{transform:translateX(-200%)}
+  100%{transform:translateX(0)}
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(60,0,112,0.9) 0%, rgba(60,0,112,0.4) 100%);
+  display:flex;align-items:center;
+}
+.hero-content{max-width:700px;color:white}
+.hero h1{font-size:52px;line-height:1.1;margin-bottom:20px;text-shadow:2px 2px 8px rgba(0,0,0,.4);}
+.hero p{font-size:20px;color:#dbe8f5;margin-bottom:32px;}
+
+/* SECTIONS */
+section{padding:80px 0;}
+.section-title{text-align:center;font-size:40px;margin-bottom:12px}
+.section-subtitle{text-align:center;color:#6c7a88;margin-bottom:50px}
+
+/* PROJECTS PREVIEW */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px
+}
+.projects-grid img{
+  width:100%;height:250px;object-fit:cover;
+  border-radius:var(--radius);
+  filter: grayscale(30%);
+  transition: var(--transition);
+}
+.projects-grid img:hover { filter: grayscale(0%); }
+
+/* CONTACT BOX */
+.contact-box{
+  background:var(--purple-main);
+  color:white;padding:60px;border-radius:26px;text-align:center;
+  box-shadow:0 20px 40px rgba(60,0,112,0.2);
+}
+
+/* FOOTER */
+footer{background:var(--purple-dark);color:#d1c0e0;text-align:center;padding:36px;}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+  position:fixed;bottom:30px;right:30px;
+  background:var(--accent);color:white;
+  display:flex;align-items:center;gap:12px;
+  padding:14px 22px;border-radius:50px;
+  text-decoration:none;font-weight:600;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  z-index:999;transition:.3s
+}
+.whatsapp-float img{width:26px}
+
+/* POPUP LOGIC */
+.popup{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.8);
+  display:none; /* Alterado via JS */
+  align-items:center;justify-content:center;
+  z-index:2000;
+  padding: 20px;
+}
+.popup.show { display: flex; }
+.popup-content{
+  background:white;padding:40px;
+  max-width:450px;border-radius:24px;
+  text-align:center;position:relative;
+}
+.popup-close{
+  position:absolute;top:15px;right:15px;
+  background:#eee; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;
+}
+
+@media(max-width:900px){
+  .hero h1{font-size:34px}
+  .hero{height: 70vh;}
+  .contact-box{padding: 40px 20px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Cuzz<span>inna</span></div>
+    <div class="status-badge">Site em Construção</div>
+    <nav>
+      <a href="https://wa.me/5500000000000" class="btn" style="padding: 10px 20px; font-size: 14px;">Falar com Consultor</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="slider">
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1600891965050-d7fdd8f04c47')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1556910103-1c02745aae4d')"></div>
+  </div>
+
+  <div class="hero-overlay">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Sua nova referência em Cozinhas Industriais está chegando.</h1>
+        <p>
+          Estamos preparando um portal completo com as melhores soluções em engenharia gastronômica e projetos técnicos.
+        </p>
+        <a href="#contato" class="btn">Quero ser avisado no lançamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container">
+    <div class="contact-box">
+      <h2 style="margin-bottom: 10px;">Atendimento Antecipado</h2>
+      <p style="margin-bottom: 30px; opacity: 0.9;">
+        Embora nosso site esteja em obras, nossa equipe de engenharia continua operando a todo vapor. 
+        Precisa de um orçamento técnico agora?
+      </p>
+      <a href="https://wa.me/5500000000000" class="btn" style="background: white; color: var(--purple-main);" target="_blank">
+        Iniciar Atendimento via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="background: #fff;">
+    <div class="container">
+        <h2 class="section-title" style="font-size: 28px;">O que fazemos</h2>
+        <p class="section-subtitle">Projetos | Consultoria | Instalação</p>
+        <div class="projects-grid">
+            <img src="https://images.unsplash.com/photo-1600566752355-397921137bf1?auto=format&fit=crop&w=500&q=80">
+            <img src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=500&q=80">
+            <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=500&q=80">
+        </div>
+    </div>
+</section>
+
+<footer>
+  <p>© 2026 — Cuzzinna Cozinhas Industriais</p>
+  <small style="opacity: 0.6;">Qualidade e conformidade técnica para seu food service.</small>
+</footer>
+
+<a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  <span>Falar com especialista</span>
+</a>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <button class="popup-close" id="popup-close">✕</button>
+    <h2 style="color: var(--purple-main); margin-bottom: 15px;">Bem-vindo à Cuzzinna</h2>
+    <p style="margin-bottom: 25px;">Nosso novo site está quase pronto! Se você busca um projeto de alta performance, clique abaixo:</p>
+    <a href="https://wa.me/5500000000000" class="btn" target="_blank" style="width: 100%;">
+      Solicitar Orçamento
+    </a>
+  </div>
+</div>
+
+<script>
+// Exibir popup após 5 segundos para captar atenção no modo provisório
+setTimeout(()=>{
+  document.getElementById("popup").classList.add("show");
+}, 5000);
+
+// Fechar popup
+document.getElementById("popup-close").addEventListener("click",()=>{
+  document.getElementById("popup").classList.remove("show");
+});
+
+// Fechar ao clicar fora do conteúdo
+window.onclick = function(event) {
+  let modal = document.getElementById("popup");
+  if (event.target == modal) {
+    modal.classList.remove("show");
+  }
+}
+</script>
+
+</body>
+</html>
